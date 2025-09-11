@@ -11,8 +11,6 @@ Overview
 
 I looked at data from 7,043 customers and found that about 26.5% of them are leaving. That’s a big number, and it’s a real concern because bringing in new customers costs a lot more than keeping the ones you already have. Here’s what’s driving people to leave and what we can do to keep more of them around.
 
----
-
 Primary Churn Drivers
 
 1. Contract Type
@@ -61,8 +59,8 @@ Strategic Insights and Recommendations
 - Consider incentives to shift customers toward credit card, auto-debit, or digital wallet payments.
 - This can streamline billing and improve overall satisfaction.
 
----
-
 Conclusion
 
 The analysis confirms that churn is driven more by service structures and customer experience than by demographics alone. By focusing on contract design, onboarding, bundled services, and payment modernization, the company can reduce churn significantly, potentially bringing it down from 26.5% to below 20%. This improvement would not only stabilize the customer base but also increase lifetime value (LTV) and profitability.
+
+Thank You
