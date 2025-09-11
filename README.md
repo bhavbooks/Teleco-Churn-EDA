@@ -1,6 +1,6 @@
 Hi everyone, I’m Bhavesh, and I am sharing my exploratory data analysis project on Telecom Customer Churn. I analyzed data from 7,043 customers to find patterns, identify the main reasons for churn, and understand customer behavior. Using Python, I cleaned the data, created visualizations, and explored statistics to uncover insights that could help reduce churn and support better customer retention strategies.
 
-Visual Report: Click here ➬ https://nbviewer.org/github/bhavbooks/Teleco-Churn-EDA/blob/main/notebooks/graphics.html
+Visual Report ➬ [Click Here](https://nbviewer.org/github/bhavbooks/Teleco-Churn-EDA/blob/main/graphics.html)
 
 Note: for the Visualization. ive used LLMs like claud, Gemini (Sonnet), ChatGPT etc.
 No visualization tool(PowerBi, Tableu etc) has been used for this!
