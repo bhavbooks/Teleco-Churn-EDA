@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telco Customer Churn Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 
+    Infographic Plan:
+    Narrative Flow: Start with the overall churn problem, dive into demographic and contract-based drivers, explore service and payment impacts, and conclude with actionable takeaways.
+    Color Palette: Energetic & Playful (#FF6B6B, #FFD166, #06D6A0, #118AB2, #073B4C).
+    Visualizations Chosen (NO SVG, NO MERMAID JS):
+    - Overall Churn Rate: Goal: Inform -> Single Big Number (HTML/CSS). Justification: Maximum impact for a key KPI.
+    - Churn vs Retained: Goal: Inform -> Donut Chart (Chart.js/Canvas). Justification: Clear proportional view.
+    - Senior Citizen Churn: Goal: Compare -> Stacked Bar Chart (Chart.js/Canvas). Justification: Effectively compares churn rates between two unequal groups.
+    - Churn by Contract: Goal: Compare -> Bar Chart (Chart.js/Canvas). Justification: Clearly shows the disparity between contract types.
+    - Churn by Tenure: Goal: Change -> Bar Chart (Histogram-style) (Chart.js/Canvas). Justification: Visualizes the concentration of churn in early tenure.
+    - Internet Service Churn: Goal: Compare -> Bar Chart (Chart.js/Canvas). Justification: Direct comparison of service types.
+    - Add-on Impact: Goal: Relationships -> Radar Chart (Chart.js/Canvas). Justification: Compares multiple categories (services) in a compact, visually engaging way.
+    - Payment Method Churn: Goal: Compare -> Horizontal Bar Chart (Chart.js/Canvas). Justification: Best for comparing categories with multi-word labels.
+    - Takeaways: Goal: Organize -> List (HTML/CSS). Justification: Clear, scannable summary.
+    Constraint Confirmation: Neither Mermaid JS nor SVG were used. All diagrams are rendered using Chart.js on Canvas or structured with HTML/CSS.
+    -->
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6; /* bg-gray-100 */
+      }
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 350px;
+        max-height: 400px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 400px;
+        }
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <header
+      class="bg-[#073B4C] text-white p-8 text-center rounded-b-3xl shadow-lg"
+    >
+      <h1 class="text-4xl md:text-5xl font-black tracking-tight">
+        Decoding Customer Churn
+      </h1>
+      <p class="mt-4 text-lg md:text-xl text-[#118AB2]">
+        An Analysis of Key Drivers in the Telecommunications Sector
+      </p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+      <section id="overview" class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-[#073B4C] mb-4">
+          The Big Picture: Understanding the Churn Problem
+        </h2>
+        <p class="max-w-3xl mx-auto text-gray-600 mb-8">
+          Out of 7,043 customers analyzed, a significant portion has
+          discontinued their service. This section provides a high-level view of
+          the overall churn rate, setting the stage for a deeper analysis into
+          the underlying causes.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div
+            class="bg-white rounded-lg shadow-md p-8 h-full flex flex-col justify-center"
+          >
+            <p class="text-2xl font-bold text-[#118AB2]">
+              Overall Customer Churn Rate
+            </p>
+            <p class="text-8xl font-black text-[#FF6B6B] my-4">26.5%</p>
+            <p class="text-gray-600">
+              This rate signals a critical need for targeted retention
+              strategies to maintain market share and profitability.
+            </p>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-center text-[#073B4C] mb-4">
+              Retained vs. Churned Customers
+            </h3>
+            <div class="chart-container h-[300px] md:h-[350px]">
+              <canvas id="churnDonutChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="drivers" class="mb-12">
+        <h2 class="text-3xl font-bold text-center text-[#073B4C] mb-4">
+          Primary Churn Drivers
+        </h2>
+        <p class="max-w-3xl mx-auto text-center text-gray-600 mb-8">
+          Customer behavior and choices are strong predictors of churn. The data
+          reveals that contract terms, tenure, and demographic factors like age
+          are the most impactful drivers of customer attrition.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-center text-[#073B4C] mb-2">
+              The Contract is Key
+            </h3>
+            <p class="text-sm text-center text-gray-500 mb-4">
+              Month-to-month contracts represent the highest-risk segment,
+              showing a fundamental lack of long-term customer commitment.
+            </p>
+            <div class="chart-container">
+              <canvas id="contractChurnChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-center text-[#073B4C] mb-2">
+              Senior Citizens: A High-Risk Segment
+            </h3>
+            <p class="text-sm text-center text-gray-500 mb-4">
+              Senior citizens churn at a significantly higher rate, suggesting a
+              need for tailored offerings and more accessible support.
+            </p>
+            <div class="chart-container">
+              <canvas id="seniorChurnChart"></canvas>
+            </div>
+          </div>
+          <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-center text-[#073B4C] mb-2">
+              Early Tenure Attrition
+            </h3>
+            <p class="text-sm text-center text-gray-500 mb-4">
+              Churn is heavily concentrated in the early months of a customer's
+              lifecycle, highlighting the critical need for a strong onboarding
+              experience.
+            </p>
+            <div class="chart-container">
+              <canvas id="tenureChurnChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services-payments" class="mb-12">
+        <h2 class="text-3xl font-bold text-center text-[#073B4C] mb-4">
+          Service & Payment Impact
+        </h2>
+        <p class="max-w-3xl mx-auto text-center text-gray-600 mb-8">
+          The specific services customers use and how they pay for them are
+          strongly correlated with their likelihood to churn. Premium offerings
+          and inconvenient payment methods can create friction points that lead
+          to attrition.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-center text-[#073B4C] mb-2">
+              The Fiber Optic Paradox
+            </h3>
+            <p class="text-sm text-center text-gray-500 mb-4">
+              While a premium offering, fiber optic service sees the highest
+              churn, likely due to heightened expectations and competitive
+              pressure.
+            </p>
+            <div class="chart-container">
+              <canvas id="internetServiceChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-center text-[#073B4C] mb-2">
+              The Friction of Electronic Checks
+            </h3>
+            <p class="text-sm text-center text-gray-500 mb-4">
+              Customers paying via electronic check are the most likely to
+              churn, indicating a significant pain point in the payment process.
+            </p>
+            <div class="chart-container">
+              <canvas id="paymentMethodChart"></canvas>
+            </div>
+          </div>
+          <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-center text-[#073B4C] mb-2">
+              Value-Added Services Boost Retention
+            </h3>
+            <p class="text-sm text-center text-gray-500 mb-4">
+              Customers with add-ons like Online Security and Tech Support are
+              far more likely to stay, as these services increase perceived
+              value and switching costs.
+            </p>
+            <div class="chart-container">
+              <canvas id="addOnsChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="takeaways"
+        class="bg-[#073B4C] text-white rounded-lg shadow-md p-8"
+      >
+        <h2 class="text-3xl font-bold text-center mb-6">
+          Strategic Takeaways & Recommendations
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+          <div class="bg-[#118AB2] p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-2">
+              🎯 Focus on High-Risk Segments
+            </h3>
+            <p>
+              Prioritize retention efforts for month-to-month customers and
+              those paying by electronic check. Offer incentives for annual
+              contracts and promote easier payment methods like automatic credit
+              card billing.
+            </p>
+          </div>
+          <div class="bg-[#118AB2] p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-2">🤝 Enhance Onboarding</h3>
+            <p>
+              Develop a robust 90-day onboarding program to establish value
+              early and reduce early-life churn. This should include proactive
+              check-ins and educational content about service features.
+            </p>
+          </div>
+          <div class="bg-[#118AB2] p-6 rounded-lg">
+            <h3 class="text-xl font-bold mb-2">📦 Promote Service Bundles</h3>
+            <p>
+              Actively market and bundle value-added services like Tech Support
+              and Online Security. These increase customer dependency and
+              loyalty, making them less likely to switch providers.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center p-4 text-gray-500 text-sm">
+      <p>
+        Data analysis based on a sample of 7,043 telecommunications customers.
+        This is a single-page application created for data visualization
+        purposes.
+      </p>
+    </footer>
+
+    <script>
+      const colors = {
+        churnRed: "#FF6B6B",
+        churnYellow: "#FFD166",
+        retainedGreen: "#06D6A0",
+        retainedBlue: "#118AB2",
+        darkBlue: "#073B4C",
+      };
+
+      const defaultTooltip = {
+        callbacks: {
+          title: function (tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(" ");
+            } else {
+              return label;
+            }
+          },
+        },
+      };
+
+      function wrapLabel(label, maxLength = 16) {
+        if (label.length <= maxLength) return label;
+        const words = label.split(" ");
+        const lines = [];
+        let currentLine = "";
+        for (const word of words) {
+          if ((currentLine + word).length > maxLength) {
+            lines.push(currentLine.trim());
+            currentLine = "";
+          }
+          currentLine += word + " ";
+        }
+        lines.push(currentLine.trim());
+        return lines;
+      }
+
+      new Chart(document.getElementById("churnDonutChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["Retained", "Churned"],
+          datasets: [
+            {
+              data: [5174, 1869],
+              backgroundColor: [colors.retainedGreen, colors.churnRed],
+              borderColor: "#FFFFFF",
+              borderWidth: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom" },
+            tooltip: defaultTooltip,
+          },
+          cutout: "60%",
+        },
+      });
+
+      new Chart(document.getElementById("contractChurnChart"), {
+        type: "bar",
+        data: {
+          labels: ["Month-to-month", "One year", "Two year"],
+          datasets: [
+            {
+              label: "Retained",
+              data: [2220, 1307, 1647],
+              backgroundColor: colors.retainedGreen,
+            },
+            {
+              label: "Churned",
+              data: [1655, 166, 48],
+              backgroundColor: colors.churnRed,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true },
+          },
+          plugins: { legend: { position: "bottom" }, tooltip: defaultTooltip },
+        },
+      });
+
+      new Chart(document.getElementById("seniorChurnChart"), {
+        type: "bar",
+        data: {
+          labels: ["Non-Senior", "Senior"],
+          datasets: [
+            {
+              label: "Churned",
+              data: [23.6, 41.7],
+              backgroundColor: colors.churnRed,
+            },
+            {
+              label: "Retained",
+              data: [76.4, 58.3],
+              backgroundColor: colors.retainedGreen,
+            },
+          ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { callback: (value) => `${value}%` } },
+            y: { stacked: true },
+          },
+          plugins: {
+            legend: { position: "bottom" },
+            tooltip: {
+              ...defaultTooltip,
+              callbacks: {
+                ...defaultTooltip.callbacks,
+                label: (context) =>
+                  `${context.dataset.label}: ${context.raw.toFixed(1)}%`,
+              },
+            },
+          },
+        },
+      });
+
+      new Chart(document.getElementById("tenureChurnChart"), {
+        type: "bar",
+        data: {
+          labels: ["0-12", "13-24", "25-36", "37-48", "49-60", "61-72"],
+          datasets: [
+            {
+              label: "Retained",
+              data: [1292, 706, 649, 650, 774, 1103],
+              backgroundColor: colors.retainedGreen,
+            },
+            {
+              label: "Churned",
+              data: [887, 321, 203, 146, 128, 84],
+              backgroundColor: colors.churnRed,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              title: { display: true, text: "Tenure in Months" },
+            },
+            y: { stacked: true, beginAtZero: true },
+          },
+          plugins: { legend: { position: "bottom" }, tooltip: defaultTooltip },
+        },
+      });
+
+      new Chart(document.getElementById("internetServiceChart"), {
+        type: "bar",
+        data: {
+          labels: ["Fiber optic", "DSL", "No Internet"],
+          datasets: [
+            {
+              label: "Retained",
+              data: [1799, 1962, 1413],
+              backgroundColor: colors.retainedGreen,
+            },
+            {
+              label: "Churned",
+              data: [1297, 459, 113],
+              backgroundColor: colors.churnRed,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true } },
+          plugins: { legend: { position: "bottom" }, tooltip: defaultTooltip },
+        },
+      });
+
+      new Chart(document.getElementById("paymentMethodChart"), {
+        type: "bar",
+        data: {
+          labels: [
+            wrapLabel("Electronic check"),
+            wrapLabel("Mailed check"),
+            wrapLabel("Bank transfer (automatic)"),
+            wrapLabel("Credit card (automatic)"),
+          ],
+          datasets: [
+            {
+              label: "Retained",
+              data: [1294, 1308, 1286, 1290],
+              backgroundColor: colors.retainedGreen,
+            },
+            {
+              label: "Churned",
+              data: [1071, 308, 258, 232],
+              backgroundColor: colors.churnRed,
+            },
+          ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true } },
+          plugins: { legend: { position: "bottom" }, tooltip: defaultTooltip },
+        },
+      });
+
+      new Chart(document.getElementById("addOnsChart"), {
+        type: "radar",
+        data: {
+          labels: ["Online Security", "Tech Support", "Online Backup"],
+          datasets: [
+            {
+              label: "With Add-ons (Retention Rate)",
+              data: [79.1, 79.5, 78.9],
+              backgroundColor: "rgba(6, 214, 160, 0.2)",
+              borderColor: colors.retainedGreen,
+              pointBackgroundColor: colors.retainedGreen,
+            },
+            {
+              label: "Without Add-ons (Retention Rate)",
+              data: [58.2, 58.4, 60.1],
+              backgroundColor: "rgba(255, 107, 107, 0.2)",
+              borderColor: colors.churnRed,
+              pointBackgroundColor: colors.churnRed,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                callback: (value) => `${value}%`,
+              },
+            },
+          },
+          plugins: {
+            legend: { position: "bottom" },
+            tooltip: {
+              ...defaultTooltip,
+              callbacks: {
+                ...defaultTooltip.callbacks,
+                label: (context) =>
+                  `${context.dataset.label}: ${context.raw.toFixed(1)}%`,
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

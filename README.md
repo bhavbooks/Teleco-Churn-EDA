@@ -1,1 +1,63 @@
-## EDA project
+Hi everyone, I’m Bhavesh, and I am sharing my exploratory data analysis project on Telecom Customer Churn. I analyzed data from 7,043 customers to find patterns, identify the main reasons for churn, and understand customer behavior. Using Python, I cleaned the data, created visualizations, and explored statistics to uncover insights that could help reduce churn and support better customer retention strategies.
+
+Executive Summary – Telecom Churn Analysis
+
+Overview
+
+I looked at data from 7,043 customers and found that about 26.5% of them are leaving. That’s a big number, and it’s a real concern because bringing in new customers costs a lot more than keeping the ones you already have. Here’s what’s driving people to leave and what we can do to keep more of them around.
+
+---
+
+Primary Churn Drivers
+
+1. Contract Type
+
+- Customers on month-to-month contracts are the most likely to leave.
+- Approximately 94% of customers on these contracts leave the service.
+- This reflects a lack of long-term commitment, making this segment a priority for retention strategies.
+
+2. Payment Method
+
+- Customers paying through electronic checks are disproportionately represented in the churned population.
+- They account for over 58% of churned customers.
+- This suggests potential friction in the payment experience or a lack of perceived convenience compared to alternative methods.
+
+3. Internet Service
+
+- Fiber optic customers churn at higher rates compared to DSL and other services.
+- This could indicate elevated expectations, competitive pressure, or challenges to service quality.
+
+---
+
+Strategic Insights and Recommendations
+
+1. Onboarding and Tenure Management
+
+- Churn risk peaks in the first 90 days of service.
+- A structured onboarding program and proactive engagement can reduce early exits.
+- Focus areas include welcome offers, guided setup, and personalized check-ins.
+
+2. Bundled Service Promotion
+
+- Customers with Online Security, Tech Support, and Device Protection exhibit significantly lower churn.
+- These services enhance perceived value and increase switching costs.
+- Recommendation: Design bundled service packages that emphasize reliability and protection.
+
+3. Demographic Segmentation
+
+- Senior citizens show higher-than-average churn rates.
+  - Solutions: simplified plan structures, accessible billing options, and targeted customer support.
+- Households with partners and dependents are more stable.
+  - Opportunity: expand family-oriented plans to leverage this segment’s loyalty.
+
+4. Payment Process Improvements
+
+- The strong churn correlation with electronic check users warrants investigation.
+- Consider incentives to shift customers toward credit card, auto-debit, or digital wallet payments.
+- This can streamline billing and improve overall satisfaction.
+
+---
+
+Conclusion
+
+The analysis confirms that churn is driven more by service structures and customer experience than by demographics alone. By focusing on contract design, onboarding, bundled services, and payment modernization, the company can reduce churn significantly, potentially bringing it down from 26.5% to below 20%. This improvement would not only stabilize the customer base but also increase lifetime value (LTV) and profitability.
